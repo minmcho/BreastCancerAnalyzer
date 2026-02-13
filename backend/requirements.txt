@@ -1,0 +1,63 @@
+# Core
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.18
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.1
+asyncpg==0.30.0
+aiosqlite==0.20.0
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# AI/ML
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.47.1
+accelerate==1.2.1
+bitsandbytes==0.45.0
+safetensors==0.4.5
+peft==0.14.0
+datasets==3.2.0
+scikit-learn==1.6.1
+scipy==1.14.1
+numpy==2.2.1
+pandas==2.2.3
+Pillow==11.1.0
+opencv-python-headless==4.10.0.84
+
+# SAM3 / Segment Anything
+segment-anything-2==1.0
+
+# LLM Inference
+llama-cpp-python==0.3.4
+openai==1.58.1
+
+# MLOps
+mlflow==2.19.0
+wandb==0.19.1
+optuna==4.1.0
+ray[tune]==2.40.0
+
+# Survival Analysis
+lifelines==0.30.0
+scikit-survival==0.24.0
+
+# Task Queue
+celery[redis]==5.4.0
+redis==5.2.1
+
+# Monitoring
+prometheus-client==0.21.1
+prometheus-fastapi-instrumentator==7.0.2
+
+# Utils
+httpx==0.28.1
+python-dotenv==1.0.1
+loguru==0.7.3
+boto3==1.36.2

@@ -1,0 +1,50 @@
+# Breast cancer classifier training configuration
+model:
+  architecture: vit_b_16
+  pretrained: true
+  num_classes: 2
+  dropout: 0.3
+  freeze_backbone_epochs: 2  # Freeze backbone for initial epochs
+
+data:
+  dataset: "breast-histopathology-images"  # Kaggle dataset
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  image_size: 224
+  augmentation:
+    horizontal_flip: true
+    vertical_flip: true
+    rotation: 15
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.1
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+training:
+  epochs: 30
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  scheduler: cosine_annealing
+  warmup_epochs: 3
+  early_stopping_patience: 5
+  gradient_clip_norm: 1.0
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - auc_roc
+    - confusion_matrix
+
+output:
+  model_path: models/weights/breast_cancer_classifier.pt
+  logs_dir: logs/classifier
+  save_best_only: true

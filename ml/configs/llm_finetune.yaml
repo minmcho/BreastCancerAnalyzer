@@ -1,0 +1,47 @@
+# LLM fine-tuning configuration for medical report generation
+base_model:
+  llama:
+    model_id: "meta-llama/Llama-3.2-8B-Instruct"
+    quantization: "4bit"
+  qwen:
+    model_id: "Qwen/Qwen2.5-7B-Instruct"
+    quantization: "4bit"
+
+peft:
+  method: lora
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - v_proj
+    - k_proj
+    - o_proj
+  bias: none
+  task_type: CAUSAL_LM
+
+training:
+  epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.05
+  max_seq_length: 2048
+  fp16: true
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 250
+
+data:
+  format: instruction  # instruction-response pairs
+  system_prompt: >
+    You are a board-certified pathologist and oncologist AI assistant
+    specializing in breast cancer analysis. Generate professional medical
+    reports based on provided analysis results.
+  max_samples: null  # Use all available data
+  val_split: 0.1
+
+output:
+  save_dir: models/weights/lora_adapters
+  merge_on_complete: false
+  push_to_hub: false
