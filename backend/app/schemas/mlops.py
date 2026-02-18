@@ -1,5 +1,7 @@
 """MLOps and admin schemas."""
 
+from __future__ import annotations
+
 from datetime import datetime
 from pydantic import BaseModel
 
@@ -48,12 +50,6 @@ class ModelRegistryResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
-class FineTuneRequest(BaseModel):
-    base_model: str  # llama, qwen
-    dataset_name: str
-    training_config: FineTuneConfig = None
-
-
 class FineTuneConfig(BaseModel):
     epochs: int = 3
     batch_size: int = 4
@@ -67,8 +63,10 @@ class FineTuneConfig(BaseModel):
     use_peft: bool = True
 
 
-# Fix forward reference
-FineTuneRequest.model_rebuild()
+class FineTuneRequest(BaseModel):
+    base_model: str  # llama, qwen
+    dataset_name: str
+    training_config: FineTuneConfig | None = None
 
 
 class FineTuneResponse(BaseModel):
@@ -82,6 +80,13 @@ class DatasetInfo(BaseModel):
     num_samples: int
     features: list[str]
     description: str | None = None
+
+
+class DatasetUploadResponse(BaseModel):
+    name: str
+    num_samples: int
+    path: str
+    message: str
 
 
 class SystemMetrics(BaseModel):

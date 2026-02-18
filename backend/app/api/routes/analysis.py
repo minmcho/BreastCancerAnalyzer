@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.core.config import settings
 from backend.app.core.security import get_current_user
 from backend.app.db.database import get_db
+from backend.app.models.user import User
 from backend.app.models.analysis import PatientCase, AnalysisResult
 from backend.app.schemas.analysis import (
     PatientCaseCreate,
@@ -32,6 +33,15 @@ from backend.app.services.ai.llm_service import llm_service
 router = APIRouter(prefix="/analysis", tags=["Analysis"])
 
 
+async def _resolve_user_id(user: dict, db: AsyncSession) -> int:
+    """Resolve the database user ID from the JWT token payload."""
+    result = await db.execute(select(User).where(User.email == user["email"]))
+    db_user = result.scalar_one_or_none()
+    if db_user is None:
+        raise HTTPException(status_code=401, detail="User not found")
+    return db_user.id
+
+
 @router.post("/patients", response_model=PatientCaseResponse)
 async def create_patient_case(
     data: PatientCaseCreate,
@@ -39,9 +49,10 @@ async def create_patient_case(
     db: AsyncSession = Depends(get_db),
 ):
     """Create a new patient case for analysis."""
+    user_id = await _resolve_user_id(user, db)
     case = PatientCase(
         patient_id=data.patient_id,
-        user_id=1,  # Simplified; in production resolve from user token
+        user_id=user_id,
         age=data.age,
         gender=data.gender,
         clinical_notes=data.clinical_notes,

@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
-import { Upload, Loader2, CheckCircle, AlertCircle } from "lucide-react";
+import { Upload, Loader2, CheckCircle, AlertCircle, Microscope } from "lucide-react";
 import { classifyImage, createPatient, generateReport } from "../services/api";
 
 type AnalysisState = "idle" | "uploading" | "analyzing" | "done" | "error";
