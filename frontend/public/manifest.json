@@ -1,0 +1,17 @@
+{
+  "name": "BioMed Product Manager",
+  "short_name": "BioMedPM",
+  "description": "AI-Powered Healthcare & Biomedical Product Management Platform",
+  "theme_color": "#4F46E5",
+  "background_color": "#F9FAFB",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
